@@ -1,4 +1,4 @@
-"""Modulo de consulta de registros del analizador SDM630 (Tarea 3)."""
+"""Módulo de consulta de registros del analizador SDM630 (Tarea 3)."""
 
 REGISTROS_SDM630 = {
     "0x00": {
@@ -28,7 +28,7 @@ MAX_INTENTOS = 3
 
 
 def normalizar_entrada(entrada: str) -> str | None:
-    """Convierte una direccion o nombre en la clave del diccionario."""
+    """Convierte una dirección o nombre en la clave del diccionario."""
     texto = entrada.strip().lower()
     if texto.startswith("0x"):
         return "0x" + texto[2:].upper()
@@ -42,10 +42,10 @@ def consultar_registro(entrada: str) -> tuple[str | None, dict | None]:
 
 
 def consulta_interactiva() -> dict | None:
-    """Pide la consulta al operario con un maximo de intentos."""
+    """Pide la consulta al operario con un máximo de intentos."""
     print("=== Consulta de registros SDM630 ===")
     for intento in range(1, MAX_INTENTOS + 1):
-        entrada = input("Direccion (0x00, 0x06, 0x46) o nombre: ")
+        entrada = input("Dirección (0x00, 0x06, 0x46) o nombre: ")
         clave, registro = consultar_registro(entrada)
         if registro is None:
             print(
@@ -58,7 +58,7 @@ def consulta_interactiva() -> dict | None:
         print(f"  Formato de datos: {registro.get('data_format')}")
         print(f"  Umbral de alarma: {registro.get('alarm_threshold')}")
         return registro
-    print("Maximo de intentos alcanzado. Fin del programa.")
+    print("Máximo de intentos alcanzado. Fin del programa.")
     return None
 
 

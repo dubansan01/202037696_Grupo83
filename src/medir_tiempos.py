@@ -1,4 +1,4 @@
-"""Compara la version original y la optimizada de servos (Tarea 4)."""
+"""Compara la versión original y la optimizada de servos (Tarea 4)."""
 
 from collections.abc import Callable
 import timeit
@@ -7,7 +7,7 @@ from servos import ANGULOS_EJE_ROBOT, procesar_coordenadas_servo
 
 
 def procesar_original(angulos: list[float]) -> list[int]:
-    """Version ineficiente: conversion float -> str -> int."""
+    """Versión ineficiente: conversión float -> str -> int."""
     angulos_enteros = []
     for angulo in angulos:
         cadena_texto = str(angulo)
